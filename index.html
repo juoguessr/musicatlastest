@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GlobalSound — les musiques du monde, pays par pays</title>
+<meta name="description" content="Globe collaboratif des musiques du monde : cliquez un pays, écoutez, ajoutez vos morceaux." />
+<meta property="og:title" content="GlobalSound" />
+<meta property="og:description" content="Globe collaboratif des musiques du monde." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="disc"></span><h1>GlobalSound</h1><span class="tag">musiques du monde · collaboratif</span></div>
+  <div class="top-actions">
+    <input id="search" list="countryList" placeholder="Chercher un pays…" />
+    <datalist id="countryList"></datalist>
+    <label class="toggle"><input type="checkbox" id="subdiv" /> Subdivisions</label>
+    <button id="randomCountry" class="ghost">Pays au hasard</button>
+  </div>
+</header>
+
+<main>
+  <div id="globeWrap"><svg id="globe"></svg><div id="tip"></div>
+    <div class="legend"><span><i class="l0"></i>aucun morceau</span><span><i class="l1"></i>1–4</span><span><i class="l2"></i>5+</span></div>
+    <div id="stats"></div>
+  </div>
+
+  <aside id="panel" class="closed">
+    <button id="closePanel" class="x" aria-label="Fermer">×</button>
+    <p class="kicker" id="pKicker">Pays</p>
+    <h2 id="pTitle">—</h2>
+    <div class="tabs"><button data-tab="listen" class="on">Écouter</button><button data-tab="add">Ajouter un morceau</button></div>
+
+    <section id="tab-listen">
+      <div class="filters">
+        <label>De <input type="number" id="fFrom" placeholder="1900" /></label>
+        <label>à <input type="number" id="fTo" placeholder="2026" /></label>
+        <label>Genre <select id="fGenre"><option value="">tous</option></select></label>
+        <label>Ordre <select id="fOrder"><option value="desc">récent → ancien</option><option value="asc">ancien → récent</option></select></label>
+      </div>
+      <div class="row"><button id="playRandom" class="primary">▶ Morceau au hasard</button><button id="playAll" class="ghost">Tout lire</button></div>
+      <ol id="trackList"></ol>
+      <p id="empty" class="muted">Aucun morceau ici pour l’instant. Soyez le premier à en ajouter un !</p>
+    </section>
+
+    <section id="tab-add" hidden>
+      <form id="addForm">
+        <label class="full">Lien du morceau (ytify, SoundCloud, Bandcamp, YouTube, Spotify, Deezer…)
+          <input name="source_url" id="srcUrl" placeholder="https://ytify.pp.ua/…" /></label>
+        <label class="full">… ou un fichier audio (MP3, OGG, M4A, FLAC — 25 Mo max)
+          <input name="audio_file" id="audioFile" type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/flac,audio/wav,audio/x-m4a" /></label>
+        <label class="full small" id="rightsRow" hidden><input type="checkbox" id="rights" /> J’ai le droit de partager ce fichier (ma création, musique libre de droits ou sous licence libre).</label>
+        <label class="full">Lien MusicBrainz (facultatif, complète les infos)
+          <input name="musicbrainz_url" id="mbUrl" placeholder="https://musicbrainz.org/recording/…" /></label>
+        <div id="metaStatus" class="muted small"></div>
+        <label>Titre <input name="title" id="title" required maxlength="300" /></label>
+        <label>Artiste / groupe <input name="artist" id="artist" required maxlength="300" /></label>
+        <label>Année <b>*</b> <input name="year" id="year" type="number" min="1000" max="2100" required /></label>
+        <label>Langue <input name="language" id="language" placeholder="ex. wolof, portugais" /></label>
+        <label class="full">Genres (séparés par des virgules) <b>*</b>
+          <input name="genres" id="genres" required placeholder="mbalax, afropop" /></label>
+        <label class="full" id="subdivRow">Subdivision (facultatif)
+          <select name="subdivision" id="subdivSel"><option value="">— tout le pays —</option></select></label>
+        <label class="full">Votre pseudo (facultatif) <input name="added_by" maxlength="60" /></label>
+        <div id="preview"></div>
+        <button class="primary full" type="submit">Publier sur la carte</button>
+        <p id="formMsg" class="small"></p>
+      </form>
+    </section>
+  </aside>
+</main>
+
+<footer id="player" hidden>
+  <div id="embed"></div><audio id="audio" preload="none" playsinline></audio>
+  <div class="now"><p class="kicker" id="nowWhere"></p><p id="nowTitle"></p><p class="muted small" id="nowMeta"></p><a id="downloadAudio" class="download" href="#" hidden>Télécharger le fichier ↓</a></div>
+  <div class="ctrl"><button id="prev" class="ghost">⏮</button><button id="toggle" class="ghost">⏯</button><button id="next" class="ghost">⏭</button><button id="hidePlayer" class="ghost">×</button></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
